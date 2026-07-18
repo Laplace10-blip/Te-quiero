@@ -124,7 +124,7 @@
         <h1>¿Me perdonas?</h1>
         <div class="botones">
             <button id="btn-si" onclick="mostrarSorpresa()">Sí</button>
-            <button id="btn-no" onmouseover="moverBoton()" ontouchstart="moverBoton(); event.preventDefault();" onclick="moverBoton()">No</button>
+            <button id="btn-no" onmouseover="moverBoton()" onclick="moverBoton()">No</button>
         </div>
     </div>
 
@@ -184,6 +184,12 @@
                 player.playVideo();
             }
         }
+        // Esto bloquea el clic en celulares por completo y mueve el botón al menor toque
+       const botonNoCelular = document.getElementById('btn-no');
+       botonNoCelular.addEventListener('touchstart', function(event) {
+       event.preventDefault(); // Evita que el celular haga el "clic" real
+       moverBoton();           // Mueve el botón de inmediato
+});
     </script>
 
 </body>
